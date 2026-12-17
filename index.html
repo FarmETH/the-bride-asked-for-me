@@ -4,46 +4,202 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
 <title>The Bride Asked For Me: a 6-minute AI drama by Tosco</title>
 <meta name="description" content="A 6-minute AI drama written and produced by Tosco as a portfolio sample.">
 <style>
-html,body{margin:0;background:#12100e;color:#efe9e1;font:17px/1.6 Georgia,'Times New Roman',serif}
-main{max-width:1040px;margin:0 auto;padding:40px 22px 70px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:48px;align-items:start}
-video{width:100%;aspect-ratio:9/16;border-radius:14px;background:#000;display:block}
-.k{font:600 12px/1 -apple-system,'Segoe UI',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a9b89c;margin:6px 0 16px}
-h1{font-size:clamp(34px,5vw,54px);line-height:1.05;margin:0 0 18px;font-weight:400}
-p{margin:0 0 16px;color:#d8d0c5}
-h2{font:600 13px/1 -apple-system,'Segoe UI',Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a9b89c;margin:34px 0 12px}
-ul{margin:0;padding-left:20px;color:#d8d0c5}li{margin-bottom:8px}
-.n{font-size:14px;color:#9c948a;border-top:1px solid #2c2823;padding-top:18px;margin-top:34px}
-a{color:#cfe0c0}a:focus-visible,video:focus-visible{outline:2px solid #cfe0c0;outline-offset:3px}
-@media(max-width:760px){main{grid-template-columns:1fr;gap:28px;padding-top:22px}video{max-width:400px;margin:0 auto}}
+html,body{margin:0;background:#12100e}
+:root{--ink:#f3ece2;--soft:#cfc6ba;--dim:#958c81;--sage:#cfe0c0;--line:#2e2924;--card:#1b1815;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+body{color:var(--ink);font:17px/1.6 Georgia,'Times New Roman',serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.sans{font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+.glow{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(38% 32% at 28% 30%,rgba(207,224,192,.10),transparent 70%),radial-gradient(36% 30% at 78% 62%,rgba(214,150,110,.10),transparent 70%);animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(4%,-3%,0) scale(1.08)}}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 22px}
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:56px;align-items:center;padding:44px 0}
+.k{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sage);margin:0 0 22px}
+h1{margin:0 0 24px;font-weight:400;font-size:0;line-height:0}
+h1 img{display:block;height:auto;max-width:100%}
+h1 .a{width:min(340px,62%)}h1 .b{width:min(520px,96%);margin-top:6px}
+.lead{font-size:clamp(19px,2.2vw,23px);line-height:1.45;color:var(--ink);max-width:30ch;margin:0 0 14px}
+.sub{color:var(--soft);max-width:44ch;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+button{font:600 15px/1 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;border:1px solid var(--sage);border-radius:999px;padding:14px 22px;cursor:pointer;transition:transform .25s var(--ease),background .25s,color .25s}
+.p{background:var(--sage);color:#161a12}.g{background:transparent;color:var(--sage)}
+button:hover{transform:translateY(-2px)}.g:hover{background:rgba(207,224,192,.12)}
+button:focus-visible,video:focus-visible,.op:focus-visible{outline:2px solid var(--sage);outline-offset:4px}
+.player{position:relative}
+.frame{position:relative;border-radius:22px;padding:8px;background:linear-gradient(160deg,#3a342d,#1a1714);box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.05);animation:float 7s ease-in-out infinite}
+.frame::before{content:"";position:absolute;inset:-18px;border-radius:36px;background:radial-gradient(60% 50% at 50% 50%,rgba(207,224,192,.22),transparent 70%);filter:blur(22px);z-index:-1;animation:breathe 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes breathe{50%{opacity:.45}}
+video{display:block;width:100%;aspect-ratio:9/16;border-radius:15px;background:#000}
+.note{position:absolute;left:-196px;top:7%;width:170px;transform:rotate(-7deg);pointer-events:none}
+.note img{width:100%;display:block}
+.note svg{position:absolute;right:-6px;top:34px;width:74px;overflow:visible}
+.note path{fill:none;stroke:var(--sage);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:130;stroke-dashoffset:130;animation:draw 1s var(--ease) 2.6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.in{opacity:0;transform:translateY(18px);animation:up .9s var(--ease) forwards}
+.d1{animation-delay:.15s}.d2{animation-delay:3.3s}.d3{animation-delay:3.5s}.d4{animation-delay:3.7s}.d5{animation-delay:.5s}
+@keyframes up{to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.rv.on{opacity:1;transform:none}
+section{padding:84px 0;border-top:1px solid var(--line)}
+h2{font-weight:400;font-size:clamp(28px,4vw,40px);line-height:1.12;margin:0 0 12px}
+.h2s{color:var(--soft);max-width:54ch;margin:0 0 36px}
+.beats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.beat{appearance:none;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px 20px;cursor:pointer;transition:transform .3s var(--ease),border-color .3s,background .3s}
+.beat:hover,.beat.now{transform:translateY(-5px);border-color:var(--sage);background:#211e1a}
+.beat b{display:block;font:600 12px/1 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:.1em;color:var(--sage);margin-bottom:12px}
+.beat strong{display:block;font-weight:400;font-size:19px;line-height:1.2;margin-bottom:8px}
+.beat span{font-size:14.5px;line-height:1.45;color:var(--soft)}
+.cast{overflow:hidden;margin:0 -22px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.track{display:flex;gap:16px;width:max-content;animation:slide 46s linear infinite}
+.cast:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+figure{margin:0;width:210px;flex:none}
+figure img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;display:block;filter:saturate(.92)}
+figcaption{font-size:14px;color:var(--dim);margin-top:10px;line-height:1.35}figcaption b{color:var(--ink);font-weight:400}
+.twist{text-align:center}
+.twist img{width:min(560px,88%);height:auto;min-height:60px;margin:6px auto 18px;display:block}
+.twist p{color:var(--soft);max-width:46ch;margin:0 auto 28px}
+.ops{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.op{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+.op i{font-style:normal;font:600 12px/1 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;letter-spacing:.1em;color:var(--sage)}
+.op h3{font-weight:400;font-size:22px;margin:12px 0 10px}
+.op q{display:block;font-style:italic;color:var(--ink);quotes:none;margin-bottom:10px;line-height:1.4}
+.op p{margin:0;font-size:15px;color:var(--soft);line-height:1.5}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:34px}
+.num{border-top:1px solid var(--line);padding-top:16px}
+.num b{display:block;font-weight:400;font-size:clamp(38px,5vw,58px);line-height:1;font-variant-numeric:tabular-nums}
+.num span{font-size:14px;color:var(--dim)}
+.made{columns:2;column-gap:40px;padding:0;margin:0;list-style:none;color:var(--soft)}
+.made li{break-inside:avoid;padding:0 0 12px 18px;position:relative}
+.made li::before{content:"";position:absolute;left:0;top:.72em;width:7px;height:1px;background:var(--sage)}
+footer{padding:30px 0 60px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr;gap:34px;padding:28px 0 50px;min-height:0}
+.player{max-width:340px;margin:0 auto;width:100%;order:-1}.note{display:none}
+.beats{grid-template-columns:1fr}.ops{grid-template-columns:1fr}.nums{grid-template-columns:repeat(2,1fr)}.made{columns:1}
+section{padding:60px 0}figure{width:170px}
+}
+@media(prefers-reduced-motion:reduce){
+.glow,.frame,.frame::before,.track{animation:none}
+.in{animation:none;opacity:1;transform:none}.rv{transition:none;opacity:1;transform:none}
+.note path{animation:none;stroke-dashoffset:0}
+.cast{overflow-x:auto}
+}
 </style>
 </head>
 <body>
-<main>
-<video controls playsinline preload="metadata" poster="poster.jpg" aria-label="The Bride Asked For Me, a 6-minute drama with burned-in captions">
-<source src="film.mp4" type="video/mp4">
-</video>
-<div>
-<p class="k">AI drama · 6 minutes · vertical</p>
-<h1>The Bride Asked For Me</h1>
-<p>A make-up artist is hired for her ex-husband's wedding. Then she finds out the bride chose her on purpose.</p>
-<p>The product, a cream called Plainly, is the opposite of the unlabelled jar at the centre of the story, so the ad is the ending and not a break from it.</p>
-<h2>Three openings to test</h2>
-<ul>
-<li><b>The ring.</b> The film as shown. It starts with the secret.</li>
-<li><b>The photo.</b> The bride finds a wedding photo of her groom with another woman.</li>
-<li><b>The mother.</b> "The last one looked tired in every photo."</li>
-</ul>
-<h2>How it was made</h2>
-<ul>
-<li>Script, shot list and edit by Tosco, with AI help.</li>
-<li>Images, acting clips, voices and music made with AI tools, plus four free stock clips.</li>
-<li>Captions are burned in, so it plays without sound.</li>
-</ul>
-<p class="n">A portfolio sample, not a commissioned ad. Plainly is a made-up brand and the people are not real. The film makes no health claims.</p>
+<div class="glow" aria-hidden="true"></div>
+<main class="wrap">
+
+<div class="hero">
+  <div>
+    <p class="k sans in d1">AI drama · 6 minutes · vertical</p>
+    <h1 aria-label="The Bride Asked For Me">
+      <img class="a" src="ink/t1.svg" width="516" height="120" alt="">
+      <img class="b" src="ink/t2.svg" width="767" height="135" alt="">
+    </h1>
+    <p class="lead in d2">A make-up artist is hired for her ex-husband's wedding. Then she finds out the bride chose her on purpose.</p>
+    <p class="sub in d3">Written and produced by Tosco as a sample. The product is the ending of the story, not a break from it.</p>
+    <div class="btns in d4">
+      <button class="p" data-t="0">Play the film</button>
+      <button class="g" data-t="203">Jump to the twist</button>
+    </div>
+  </div>
+  <div class="player in d5">
+    <div class="note" aria-hidden="true">
+      <img src="ink/note.svg" width="439" height="67" alt="">
+      <svg viewBox="0 0 74 60"><path d="M4 6c26 2 48 14 60 44M64 50l-13-4M64 50l3-13"/></svg>
+    </div>
+    <div class="frame">
+      <video id="v" controls playsinline preload="metadata" poster="poster.jpg" aria-label="The Bride Asked For Me, a 6-minute drama with burned-in captions">
+        <source src="film.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
 </div>
+
+<section>
+  <h2 class="rv">The story in five beats</h2>
+  <p class="h2s rv">Each beat ends on a question, so there's always a reason to keep watching. Click one to play it.</p>
+  <div class="beats">
+    <button class="beat rv" style="--d:0s" data-t="0"><b>0:00</b><strong>The secret</strong><span>She takes off her old wedding ring. The groom used to be her husband.</span></button>
+    <button class="beat rv" style="--d:.08s" data-t="77"><b>1:17</b><strong>The threat</strong><span>His mother knows her at once, and tells her to leave by the back door.</span></button>
+    <button class="beat rv" style="--d:.16s" data-t="119"><b>1:59</b><strong>The jar</strong><span>The bride has the same red cheek, and the same unlabelled cream.</span></button>
+    <button class="beat rv" style="--d:.24s" data-t="203"><b>3:23</b><strong>The twist</strong><span>The bride puts down a dusty photo. She booked her on purpose.</span></button>
+    <button class="beat rv" style="--d:.32s" data-t="288"><b>4:48</b><strong>The front door</strong><span>"You wear it." One question at the altar, and they walk out together.</span></button>
+  </div>
+</section>
+
+<section>
+  <h2 class="rv">Four people, one house</h2>
+  <p class="h2s rv">Every character keeps the same face in every scene.</p>
+  <div class="cast rv" tabindex="0" aria-label="Stills from the film">
+    <div class="track" id="tr">
+      <figure><img src="stills/nora.jpg" width="420" height="747" alt="Nora, a dark-haired woman in a black shirt, sliding off a ring" loading="lazy"><figcaption><b>Nora</b>, the make-up artist</figcaption></figure>
+      <figure><img src="stills/elise.jpg" width="420" height="747" alt="Elise, a bride in a silk robe with a red mark on her cheek" loading="lazy"><figcaption><b>Elise</b>, the bride</figcaption></figure>
+      <figure><img src="stills/vivian.jpg" width="420" height="747" alt="Vivian, an older woman in a grey suit and pearls" loading="lazy"><figcaption><b>Vivian</b>, the groom's mother</figcaption></figure>
+      <figure><img src="stills/photo.jpg" width="420" height="747" alt="A framed wedding photo of Nora and the groom" loading="lazy"><figcaption><b>The photo</b> behind the wardrobe</figcaption></figure>
+      <figure><img src="stills/wipe.jpg" width="420" height="747" alt="Nora wiping the make-up off Elise's cheek" loading="lazy"><figcaption><b>Taking it off</b></figcaption></figure>
+      <figure><img src="stills/stand.jpg" width="420" height="747" alt="Elise in her wedding dress holding out a white jar" loading="lazy"><figcaption><b>"You wear it."</b></figcaption></figure>
+      <figure><img src="stills/bench.jpg" width="420" height="747" alt="The two women sharing toast on a park bench" loading="lazy"><figcaption><b>The bench</b></figcaption></figure>
+      <figure><img src="stills/product.jpg" width="420" height="747" alt="A jar labelled Plainly on a wooden table" loading="lazy"><figcaption><b>Plainly</b>, the product</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="twist">
+  <p class="k sans rv">The line the film is built on</p>
+  <img id="q" data-src="ink/quote.svg" width="590" height="116" alt="I asked for you.">
+  <p class="rv">The viewer learns the secret in the first five seconds. The twist is that the bride has known it all along.</p>
+  <button class="p rv" data-t="203">Watch the twist</button>
+</section>
+
+<section>
+  <h2 class="rv">Three openings to test</h2>
+  <p class="h2s rv">One body, three different first five seconds, so a weak hook can be swapped without rewriting the film.</p>
+  <div class="ops">
+    <div class="op rv" style="--d:0s"><i>A · IN THE FILM</i><h3>The ring</h3><q>"I'm doing the bride's make-up today. I used to be married to the groom."</q><p>Starts with the secret.</p></div>
+    <div class="op rv" style="--d:.1s"><i>B</i><h3>The photo</h3><q>"Why is the man I'm marrying in someone else's wedding photo?"</q><p>Starts with the bride finding out.</p></div>
+    <div class="op rv" style="--d:.2s"><i>C</i><h3>The mother</h3><q>"The last one looked tired in every photo."</q><p>Starts with the insult. The last one is holding the brush.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="rv">How it was made</h2>
+  <p class="h2s rv">One person, with AI tools, from a blank page to this cut.</p>
+  <div class="nums">
+    <div class="num rv" style="--d:0s"><b data-n="363" data-f="t">6:03</b><span>running time</span></div>
+    <div class="num rv" style="--d:.08s"><b data-n="61">61</b><span>shots</span></div>
+    <div class="num rv" style="--d:.16s"><b data-n="59">59</b><span>voice lines</span></div>
+    <div class="num rv" style="--d:.24s"><b data-n="3">3</b><span>openings</span></div>
+  </div>
+  <ul class="made rv">
+    <li>Script, shot list and edit by Tosco, with AI help.</li>
+    <li>Images, acting clips, voices and music made with AI tools.</li>
+    <li>Four short stock clips fill in the street, the stairs, the clock and the rain.</li>
+    <li>Captions are burned in, so it plays without sound.</li>
+  </ul>
+</section>
+
+<footer>A portfolio sample, not a commissioned ad. Plainly is a made-up brand and the people are not real. The film makes no health claims.</footer>
 </main>
+<script>
+const v=document.getElementById('v'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{v.currentTime=+b.dataset.t;v.play().catch(()=>{});v.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})}));
+const beats=[...document.querySelectorAll('.beat')];
+v.addEventListener('timeupdate',()=>{let c=-1;beats.forEach((b,i)=>{if(v.currentTime>=+b.dataset.t)c=i});beats.forEach((b,i)=>b.classList.toggle('now',i===c&&!v.paused))});
+const tr=document.getElementById('tr');if(!calm){tr.innerHTML+=tr.innerHTML;[...tr.children].slice(8).forEach(f=>f.setAttribute('aria-hidden','true'))}
+const fmt=(n,f)=>f?Math.floor(n/60)+':'+String(Math.round(n%60)).padStart(2,'0'):Math.round(n);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);
+ if(el.id==='q'){el.src=el.dataset.src;return}
+ el.classList.add('on');const b=el.querySelector('[data-n]');
+ if(b&&!calm){const n=+b.dataset.n,f=b.dataset.f,t0=performance.now();(function s(t){const p=Math.min(1,(t-t0)/1200),k=1-Math.pow(1-p,3);b.textContent=fmt(n*k,f);if(p<1)requestAnimationFrame(s)})(t0)}
+}),{threshold:.2});
+document.querySelectorAll('.rv,#q').forEach(e=>io.observe(e));
+</script>
 </body>
 </html>
